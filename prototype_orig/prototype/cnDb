@@ -1,0 +1,62 @@
+<?php
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db = "student_record";
+
+$conn = mysqli_connect($host, $user, $pass, $db);
+
+if (!$conn) {
+    die("Connection Failed: " . mysqli_connect_error());
+}
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $fname = $_POST['fname'];
+        $lname = $_POST['lname'];
+        $mname = $_POST['mname'];
+        $sname = $_POST['sname'];
+        $gender = $_POST['gender'];
+        $age = $_POST['age'];
+        $bday = $_POST['bday'];
+        $bplace = $_POST['bplace'];
+        $addr = $_POST['addr'];
+        $fathersName = $_POST['fathersName'];
+        $fatherOccupation = $_POST['fatherOccupation'];
+        $mothersName = $_POST['mothersName'];
+        $motherOccupation = $_POST['motherOccupation'];
+        $Grdn = $_POST['Grdn'];
+        $contactNo = $_POST['contactNo'];
+        $religion = $_POST['religion'];
+        $yearGrad = $_POST['yearGrad'];
+        $lastSchoolAttanded = $_POST['lastSchoolAttanded'];
+        $genAve = $_POST['genAve'];
+
+    if (isset($_POST['register'])) {
+        $sql = "INSERT INTO student_form 
+            (fname, lname, mname, sname, gender, age, bday, bplace, addr, fathersName, fatherOccupation, mothersName, motherOccupation, Grdn, contactNo, religion, yearGrad, lastSchoolAttanded, genAve)
+                VALUES ('$fname', '$lname', '$mname', '$sname', '$gender', '$age', '$bday', '$bplace', '$addr', '$fathersName', '$fatherOccupation', '$mothersName', '$motherOccupation', '$Grdn', '$contactNo', '$religion', '$yearGrad', '$lastSchoolAttanded', '$genAve')";
+        
+        if ($conn->query($sql) === TRUE) {
+            echo "<script>alert('Patient registered successfully'); window.location.href='patientRecord.php';</script>";
+            exit();
+        } else {
+            echo "Error: " . $sql . "<br>" . $conn->error;
+        }
+    }
+
+    if (isset($_POST['update'])) {
+    $sql = "UPDATE `patient_record`
+            SET `first_name`='$fn', `last_name`='$ln', `address`='$adr', `contact_no`='$cn', `height`='$ht', `weight`='$wt' 
+            WHERE `patient_id`='$pi'";
+        
+        if ($conn->query($sql) === TRUE) {
+            echo "<script>alert('Patient updated successfully'); window.location.href='patientRecord.php';</script>";
+            exit();
+        } else {
+            echo "Error: " . $sql . "<br>" . $conn->error;
+        }
+    }
+}
+
+$conn->close();
+?>

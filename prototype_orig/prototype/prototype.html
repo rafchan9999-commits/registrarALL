@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #2e8b57;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      background: #fdf8f2;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      width: 400px;
+      text-align: center;
+    }
+
+    .login-container h1 {
+      margin-bottom: 20px;
+      color: #2e8b57;
+    }
+
+    table {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    td {
+      padding: 8px;
+      vertical-align: middle;
+    }
+
+    label {
+      color: #333;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .show-pass {
+      text-align: right;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .forgot-pass {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .forgot-pass a {
+      color: #2e8b57;
+      text-decoration: none;
+    }
+
+    .forgot-pass a:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background-color: #2e8b57;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 10px;
+    }
+
+    .btn:hover {
+      background-color: #256c46;
+    }
+
+    .extra-links {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .extra-links a {
+      color: #2e8b57;
+      text-decoration: none;
+    }
+
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+
+    .datetime {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1>Login</h1>
+    <form>
+      <table>
+        <tr>
+          <td><label for="username">Username:</label></td>
+          <td><input type="text" id="username" name="username" required></td>
+        </tr>
+        <tr>
+          <td><label for="password">Password:</label></td>
+          <td><input type="password" id="password" name="password" required></td>
+        </tr>
+      </table>
+
+      <div class="show-pass">
+        <label><input type="checkbox" id="togglePassword"> Show Password</label>
+      </div>
+
+      <div class="forgot-pass">
+        Forgot your password? <a href="#">Click here to reset.</a>
+      </div>
+
+      <button type="submit" class="btn">Login</button>
+      <button type="reset" class="btn">Clear</button>
+
+      <div class="extra-links">
+        <p>Don't have an account? <a href="#">Create one</a></p>
+      </div>
+
+      <div class="datetime">
+        <span id="time"></span> | <span id="date"></span>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Toggle Password
+    const togglePassword = document.getElementById("togglePassword");
+    const password = document.getElementById("password");
+
+    togglePassword.addEventListener("change", function () {
+      password.type = this.checked ? "text" : "password";
+    });
+
+    // Date and Time
+    function updateDateTime() {
+      const now = new Date();
+      document.getElementById("time").textContent = now.toLocaleTimeString();
+      document.getElementById("date").textContent = now.toLocaleDateString();
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+  </script>
+</body>
+</html>
